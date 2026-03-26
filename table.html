@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายการฮีโร่ Deadlock</title>
+    <style>
+        /* สไตล์หลักของหน้าจอ */
+        body {
+            font-family: 'Tahoma', sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* ตกแต่งตาราง */
+        table {
+            width: 100%;
+            border-collapse: collapse; /* ทำให้เส้นตารางเรียบคม */
+        }
+
+        /* ส่วนหัวตาราง (Thead) */
+        thead th {
+            background-color: #797979;
+            color: white;
+            padding: 12px;
+            border: 1px solid #000000;
+            font-weight: normal;
+        }
+
+        /* ส่วนเนื้อหา (Tbody) */
+        td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+            color: #333;
+        }
+
+        /* ชื่อมือถือให้ชิดซ้ายและเป็นตัวหนา */
+        .p-name {
+            text-align: left;
+            padding-left: 20px;
+            font-weight: bold;
+        }
+
+        /* แถวสลับสี (Zebra Stripes) */
+        tbody tr:nth-child(even) {
+            background-color: #5986c2;
+        }
+
+        /* ปุ่มสั่งซื้อ */
+        .btn-order {
+            background-color: white;
+            border: 1px solid #999;
+            padding: 4px 12px;
+            cursor: pointer;
+            border-radius: 2px;
+            font-size: 14px;
+        }
+
+        .btn-order:hover {
+            background-color: #eee;
+        }
+
+        
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 10%;">No.</th>
+                    <th style="width: 40%;">ชื่อฮีโร่</th>
+                    <th style="width: 15%;">ราคา</th>
+                    <th style="width: 15%;">Stock</th>
+                    <th style="width: 20%;"></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td class="p-name">17 Pro</td>
+                    <td>150</td>
+                    <td>10</td>
+                    <td><button class="btn-order">สั่งซื้อ</button></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td class="p-name">17 Air</td>
+                    <td>151</td>
+                    <td>10</td>
+                    <td><button class="btn-order">สั่งซื้อ</button></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td class="p-name">17 Plus</td>
+                    <td>152</td>
+                    <td>10</td>
+                    <td><button class="btn-order">สั่งซื้อ</button></td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td class="p-name">17</td>
+                    <td>153</td>
+                    <td>10</td>
+                    <td><button class="btn-order">สั่งซื้อ</button></td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td class="p-name">16 Pro</td>
+                    <td>154</td>
+                    <td>10</td>
+                    <td><button class="btn-order">สั่งซื้อ</button></td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td class="p-name">16 Plus</td>
+                    <td>155</td>
+                    <td>10</td>
+                    <td><button class="btn-order">สั่งซื้อ</button></td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td class="p-name">16</td>
+                    <td>156</td>
+                    <td>10</td>
+                    <td><button class="btn-order">สั่งซื้อ</button></td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td class="p-name">15 Pro</td>
+                    <td>157</td>
+                    <td>10</td>
+                    <td><button class="btn-order">สั่งซื้อ</button></td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td class="p-name">15 Plus</td>
+                    <td>158</td>
+                    <td>10</td>
+                    <td><button class="btn-order">สั่งซื้อ</button></td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td class="p-name">15</td>
+                    <td>159</td>
+                    <td>10</td>
+                    <td><button class="btn-order">สั่งซื้อ</button></td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th></th>
+                    <th>Order</th>
+                    <th id="order-name"></th>
+                </tr>
+                <tr>
+                    <th></th>
+                    <th>ราคารวม</th>
+                    <th id="total-price"></th>
+                    <th></th>
+                    <th>
+                        <button id="purchase-btn">Purchase</button>
+                    </th>
+                </tr>
+                <tr>
+                    <th></th>
+                    <th>สินค้าทั้งหมด</th>
+                    <th id="remain-stock"></th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <script>
+    const buttons = document.querySelectorAll(".btn-order");
+    remain = 0;
+    total = 0;
+
+    buttons.forEach(button => {
+        button.addEventListener("click", function () {
+
+            // หาตำแหน่งแถวที่กด
+            const row = this.parentElement.parentElement;
+
+            // ดึงข้อมูลจากแถว
+            const name = row.querySelector(".p-name").innerText;
+            const priceCell = row.children[2];
+            const stockCell = row.children[3];
+
+            let price = parseInt(priceCell.innerText);
+            let stock = parseInt(stockCell.innerText);
+
+            // เช็ค stock ก่อน
+            if (stock > 0) {
+
+                stock = stock - 1;   // ลด stock 1
+                remain += 1;
+                total = total + price;
+                stockCell.innerText = stock;
+
+                // แสดงข้อมูลในแถว Order
+                document.getElementById("order-name").innerText = name;
+                document.getElementById("total-price").innerText = total;
+                document.getElementById("remain-stock").innerText = remain;
+
+            } else {
+                alert("สินค้าหมดแล้ว");
+            }
+        });
+    });
+    
+    document.getElementById("purchase-btn").addEventListener("click", function(){
+
+    if(total === 0){
+        alert("ยังไม่มีรายการสั่งซื้อ");
+        return;
+    }
+
+    let vat = total * 0.07;          // คำนวณ VAT 7%
+    let grandTotal = total + vat;    // ราคารวมสุทธิ
+
+    alert(
+        "จำนวนสินค้า: "+ remain + "\n" +
+        "ราคารวม: " + total + " บาท\n" +
+        "VAT 7%: " + vat.toFixed(2) + " บาท\n" +
+        "รวมสุทธิ: " + grandTotal.toFixed(2) + " บาท"
+    );
+
+});
+</script>
+</body>
+</html>
